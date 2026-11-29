@@ -414,11 +414,75 @@ export default function HomePage() {
 
       <ScrollProgress />
 
+      {/* NLETA Announcement Ticker — placed between navbar and hero */}
+      <section
+        aria-label="NLETA latest announcements"
+        className="nleta-announcement-bar relative z-20 flex h-11 w-full items-center overflow-hidden border-y border-white/10 bg-[#0B1F3A] text-white sm:h-12"
+      >
+        <div className="relative z-10 flex h-full shrink-0 items-center gap-2 bg-[#0B1F3A] px-3 shadow-[8px_0_16px_rgba(11,31,58,0.55)] sm:px-5">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-300" />
+          </span>
+          <span className="whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.12em] text-teal-200 sm:text-xs">
+            NLETA Updates
+          </span>
+        </div>
+
+        <div className="nleta-announcement-window min-w-0 flex-1 overflow-hidden">
+          <div className="nleta-announcement-track flex w-max items-center">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-center"
+              >
+                {[
+                  { text: "Latest announcements and important notices", href: "/news" },
+                  { text: "Explore NLETA training programmes and certifications", href: "/training" },
+                  { text: "Read the latest lift and escalator safety updates", href: "/news" },
+                  { text: "Connect with NLETA for engineering services", href: "/contact" },
+                ].map((announcement, index) => (
+                  <Link
+                    key={`${copy}-${index}`}
+                    href={announcement.href}
+                    tabIndex={copy === 1 ? -1 : 0}
+                    className="inline-flex items-center gap-3 whitespace-nowrap px-5 text-xs font-medium text-slate-100 transition-colors hover:text-teal-200 sm:px-7 sm:text-sm"
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9933]" />
+                    {announcement.text}
+                    <span className="text-teal-300" aria-hidden="true">↗</span>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <style>{`
+        @keyframes nleta-announcement-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .nleta-announcement-track {
+          animation: nleta-announcement-scroll 38s linear infinite;
+          will-change: transform;
+        }
+        .nleta-announcement-window:hover .nleta-announcement-track,
+        .nleta-announcement-window:focus-within .nleta-announcement-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .nleta-announcement-track { animation: none; }
+        }
+      `}</style>
+
       {/* Hero */}
 
       <section
 
-        className="home-hero relative isolate flex min-h-[calc(100svh-8rem)] items-center justify-center overflow-hidden bg-nleta-navy bg-cover bg-center bg-no-repeat text-center text-white"
+        className="home-hero relative isolate flex min-h-[calc(100svh-15rem)] items-center justify-center overflow-hidden bg-nleta-navy bg-cover bg-center bg-no-repeat text-center text-white"
 
         style={{ backgroundImage: "url('/images/nleta-hero.png')" }}
 
@@ -450,13 +514,13 @@ export default function HomePage() {
 
             background:
 
-              "linear-gradient(180deg, rgba(7, 20, 38, 0.48) 0%, rgba(7, 20, 38, 0.64) 55%, rgba(7, 20, 38, 0.76) 100%)",
+              "linear-gradient(180deg, rgba(7, 20, 38, 0.62) 0%, rgba(7, 20, 38, 0.72) 55%, rgba(7, 20, 38, 0.84) 100%)",
 
           }}
 
         />
 
-        <div className="container-shell home-hero-content relative z-[2] flex w-full flex-col items-center py-12 sm:py-12 lg:py-16">
+        <div className="container-shell home-hero-content relative z-[2] flex w-full flex-col items-center py-8 sm:py-9 lg:py-10">
 
           <div className="hero-reveal hero-reveal-1 mb-4 flex h-1 w-20 overflow-hidden rounded-full">
 
@@ -475,12 +539,12 @@ export default function HomePage() {
 
           </span>
 
-          <h1 className="hero-reveal hero-reveal-3 mt-5 max-w-4xl text-3xl font-bold leading-[1.08] tracking-tight drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)] sm:text-4xl md:text-5xl lg:text-6xl">
+          <h1 className="hero-reveal hero-reveal-3 mt-4 max-w-4xl text-3xl font-bold leading-[1.08] tracking-tight drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)] sm:text-4xl md:text-5xl lg:text-6xl">
             National Lift Escalator Testing Agency
             <span className="mt-1 block text-blue-300">(NLETA)</span>
           </h1>
 
-          <p className="hero-reveal hero-reveal-5 mt-4 max-w-3xl text-sm leading-6 text-white drop-shadow-sm sm:text-base sm:leading-7">
+          <p className="hero-reveal hero-reveal-5 mt-3 max-w-3xl text-sm leading-6 text-white drop-shadow-sm sm:text-base sm:leading-7">
 
             NLETA enhances lift and escalator safety through independent inspection, testing, technical auditing, risk assessment, engineering consultancy, digital governance, and professional training.
 
@@ -492,7 +556,7 @@ export default function HomePage() {
 
           </p>
 
-          <div className="hero-reveal hero-reveal-6 mt-5 flex w-full flex-col justify-center gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
+          <div className="hero-reveal hero-reveal-6 mt-4 flex w-full flex-col justify-center gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
 
             <Link href="/engineering-services" className="button-primary justify-center">
 
@@ -623,6 +687,151 @@ export default function HomePage() {
 
         </div>
 
+      </section>
+
+      {/* NLETA Updates — responsive four-card layout */}
+      <section
+        id="nleta-updates"
+        className="relative scroll-mt-24 overflow-hidden bg-slate-50 py-12 sm:py-14"
+      >
+        <div className="container-shell">
+          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="eyebrow">News &amp; Announcements</span>
+              <h2 className="section-title mt-3">NLETA Updates</h2>
+              <p className="body-copy mt-3 max-w-2xl">
+                Latest announcements, inspection innovations and publications from NLETA.
+              </p>
+            </div>
+            <Link
+              href="/news"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-orange-300 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-400"
+            >
+              View All Updates <Arrow />
+            </Link>
+          </div>
+
+          {/* Four equal cards. Responsive: 1 column mobile, 2 tablet, 4 desktop. */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                category: "Inspection Innovation",
+                kicker: "Digital Inspection",
+                visualTitle: "Evidence-Based Assessment",
+                title: "India's First & Best European-Assessed Digital Inspection Methodology",
+                description: "A new benchmark in independent Lift & Escalator inspection.",
+                image: "/images/certificate.png",
+                alt: "NLETA digital lift and escalator inspection",
+                accent: "from-[#171247] via-cyan-500 to-cyan-300",
+                badge: "bg-cyan-50 text-cyan-700",
+                linkColor: "text-cyan-700",
+                overlay: true,
+              },
+              {
+                category: "Book Publication",
+                kicker: "",
+                visualTitle: "",
+                title: "Think Like a Machine",
+                subtitle: "The VT Edition · A.H. Bakshi",
+                description: "A publication exploring vertical transportation, engineering and safety.",
+                image: "/images/cover.jpeg",
+                alt: "Think Like a Machine — The VT Edition book cover",
+                accent: "from-[#171247] via-orange-400 to-amber-300",
+                badge: "bg-orange-50 text-orange-700",
+                linkColor: "text-orange-600",
+                overlay: false,
+              },
+              {
+                category: "Media Coverage",
+                kicker: "Industry Media",
+                visualTitle: "NLETA in Elevator World",
+                title: "NLETA Featured in Elevator World",
+                description: "NLETA's news and work in the lift and escalator sector featured in Elevator World.",
+                image: "/images/ev.jpeg",
+                alt: "NLETA news and industry feature in Elevator World",
+                accent: "from-[#171247] via-sky-500 to-cyan-300",
+                badge: "bg-sky-50 text-sky-700",
+                linkColor: "text-sky-700",
+                overlay: true,
+              },
+              {
+                category: "Industry Update",
+                kicker: "Global Industry",
+                visualTitle: "NLETA's Industry Feature",
+                title: "NLETA's Work Reaches Industry Readers",
+                description: "Explore the Elevator World coverage and NLETA's contribution to lift and escalator safety and inspection.",
+                image: "/images/ev.jpeg",
+                alt: "Elevator World feature highlighting NLETA",
+                accent: "from-[#171247] via-blue-500 to-sky-300",
+                badge: "bg-blue-50 text-blue-700",
+                linkColor: "text-blue-700",
+                overlay: true,
+              },
+            ].map((item) => (
+              <article
+                key={item.title}
+                className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className={`h-1.5 shrink-0 bg-gradient-to-r ${item.accent}`} />
+                <Link
+                  href="/news#nleta-updates"
+                  className="flex h-full flex-col"
+                >
+                  {/* Full-width image with consistent ratio and no side padding */}
+                  <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-slate-100">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    {item.overlay && (
+                      <>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#071b2f]/80 via-[#071b2f]/15 to-transparent" />
+                        <div className="absolute inset-x-3 bottom-3 text-white sm:inset-x-4 sm:bottom-4">
+                          {item.kicker && (
+                            <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-200">
+                              {item.kicker}
+                            </p>
+                          )}
+                          {item.visualTitle && (
+                            <p className="mt-1 line-clamp-2 text-sm font-bold leading-5">
+                              {item.visualTitle}
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex min-h-[190px] flex-1 flex-col p-4">
+                    <span className={`w-fit rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide ${item.badge}`}>
+                      {item.category}
+                    </span>
+
+                    <h3 className={`mt-3 line-clamp-3 text-[15px] font-bold leading-5 text-nleta-navy transition ${item.linkColor}`}>
+                      {item.title}
+                    </h3>
+
+                    {"subtitle" in item && item.subtitle && (
+                      <p className="mt-1 text-[11px] font-semibold text-orange-600">
+                        {item.subtitle}
+                      </p>
+                    )}
+
+                    <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-600">
+                      {item.description}
+                    </p>
+
+                    <span className={`mt-auto inline-flex items-center gap-2 pt-4 text-xs font-bold ${item.linkColor}`}>
+                      Read More <Arrow />
+                    </span>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* NLETA Performance Statistics — Frontend Only */}
