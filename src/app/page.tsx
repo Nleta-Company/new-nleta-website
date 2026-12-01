@@ -717,54 +717,62 @@ export default function HomePage() {
               {
                 category: "Inspection Innovation",
                 kicker: "Digital Inspection",
-                visualTitle: "Evidence-Based Assessment",
-                title: "India's First & Best European-Assessed Digital Inspection Methodology",
-                description: "A new benchmark in independent Lift & Escalator inspection.",
+                visualTitle: "ISO/IEC 17020:2026",
+                title: "Evidence-Based Digital Inspection Methodology",
+                description:
+                  "Independent, impartial and digitally traceable lift and escalator inspection supported by site observations, photographs, measurements and controlled records.",
                 image: "/images/certificate.png",
-                alt: "NLETA digital lift and escalator inspection",
+                alt: "NLETA digital inspection methodology and ISO/IEC 17020:2026 certificate",
                 accent: "from-[#171247] via-cyan-500 to-cyan-300",
                 badge: "bg-cyan-50 text-cyan-700",
                 linkColor: "text-cyan-700",
+                href: "/news#nleta-updates",
                 overlay: true,
               },
               {
                 category: "Book Publication",
-                kicker: "",
-                visualTitle: "",
-                title: "Think Like a Machine",
-                subtitle: "The VT Edition · A.H. Bakshi",
-                description: "A publication exploring vertical transportation, engineering and safety.",
+                kicker: "Think Like a Machine",
+                visualTitle: "The VT Edition",
+                title: "Think Like a Machine: The VT Edition",
+                subtitle: "A.H. Bakshi · Author",
+                description:
+                  "A thought-provoking publication on vertical transportation, engineering judgement and shared safety responsibility. Every User Is My Family Member.",
                 image: "/images/cover.jpeg",
                 alt: "Think Like a Machine — The VT Edition book cover",
                 accent: "from-[#171247] via-orange-400 to-amber-300",
                 badge: "bg-orange-50 text-orange-700",
                 linkColor: "text-orange-600",
+                href: "/book/think-like-a-machine",
                 overlay: false,
               },
               {
-                category: "Media Coverage",
-                kicker: "Industry Media",
-                visualTitle: "NLETA in Elevator World",
-                title: "NLETA Featured in Elevator World",
-                description: "NLETA's news and work in the lift and escalator sector featured in Elevator World.",
+                category: "Elevator World India",
+                kicker: "Digital Governance Layer",
+                visualTitle: "From Assessment to Oversight",
+                title: "A Digital Governance Layer for Vertical Transportation",
+                description:
+                  "A structured approach connecting assessment, improvement, protection, governance and sustained safety practices across the lift and escalator ecosystem.",
                 image: "/images/ev.jpeg",
-                alt: "NLETA news and industry feature in Elevator World",
+                alt: "NLETA digital governance and vertical transportation industry feature",
                 accent: "from-[#171247] via-sky-500 to-cyan-300",
                 badge: "bg-sky-50 text-sky-700",
                 linkColor: "text-sky-700",
+                href: "/news/digital-governance-layer",
                 overlay: true,
               },
               {
-                category: "Industry Update",
-                kicker: "Global Industry",
-                visualTitle: "NLETA's Industry Feature",
-                title: "NLETA's Work Reaches Industry Readers",
-                description: "Explore the Elevator World coverage and NLETA's contribution to lift and escalator safety and inspection.",
-                image: "/images/ev.jpeg",
-                alt: "Elevator World feature highlighting NLETA",
+                category: "Elevator World India",
+                kicker: "Beyond Maintenance",
+                visualTitle: "A Culture of Accountability",
+                title: "Beyond Maintenance: A Safety Governance Approach",
+                description:
+                  "Lift and escalator safety needs more than routine maintenance: clear accountability, reliable records, independent assessment and continuous oversight.",
+                image: "/images/ev2.png",
+                alt: "NLETA beyond maintenance safety governance article",
                 accent: "from-[#171247] via-blue-500 to-sky-300",
                 badge: "bg-blue-50 text-blue-700",
                 linkColor: "text-blue-700",
+                href: "/news/beyond-maintenance",
                 overlay: true,
               },
             ].map((item) => (
@@ -774,7 +782,7 @@ export default function HomePage() {
               >
                 <div className={`h-1.5 shrink-0 bg-gradient-to-r ${item.accent}`} />
                 <Link
-                  href="/news#nleta-updates"
+                  href={item.href}
                   className="flex h-full flex-col"
                 >
                   {/* Full-width image with consistent ratio and no side padding */}
