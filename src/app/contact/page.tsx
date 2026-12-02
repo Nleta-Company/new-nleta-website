@@ -5,6 +5,17 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 
+const contactEmails = [
+  "info@nleta.org.in",
+  "legalnleta@gmail.com",
+  "inspnleta@gmail.com",
+];
+
+const contactNumbers = [
+  "+919990029597",
+  "+919211693664",
+  "+919871724635",
+];
 const enquiryTypes = [
   "Engineering Services",
   "Lift & Escalator Safety",
@@ -208,12 +219,56 @@ export default function ContactPage() {
                     <p className="mt-1 text-sm text-slate-500">
                       General enquiries
                     </p>
-                    <a
-                      href="mailto:info@nleta.org.in"
-                      className="mt-2 inline-block break-all text-sm font-semibold text-[#2465a7] hover:underline"
+                    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
+                      {contactEmails.map((email) => (
+                        <a
+                          key={email}
+                          href={`mailto:${email}`}
+                          className="block break-all text-sm font-semibold text-[#2465a7] hover:underline"
+                        >
+                          {email}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Phone card */}
+              <div className="contact-card rounded-xl border border-[#e1e8f0] bg-white p-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#128b86]">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      aria-hidden="true"
                     >
-                      info@nleta.org.in
-                    </a>
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.74a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-[#102844]">
+                      Phone
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Contact NLETA
+                    </p>
+                    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
+                      {contactNumbers.map((number, index) => (
+                        <a
+                          key={`${number}-${index}`}
+                          href={`tel:${number.replace(/\\s/g, "")}`}
+                          className="block whitespace-nowrap text-xs font-semibold text-[#2465a7] hover:underline sm:text-sm"
+                        >
+                          {number}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

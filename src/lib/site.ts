@@ -1,4 +1,3 @@
-
 export const siteConfig = {
   name: "NLETA",
   fullName: "National Lift & Escalator Testing Agency",
@@ -8,11 +7,16 @@ export const siteConfig = {
 };
 
 export const mainNavigation = [
-  { label: "Home", href: "/" },
-  { label: "About NLETA", href: "/about" },
-  { label: "Engineering Services", href: "/engineering-services" },
-  { label: "Services by Sector", href: "/sectors" },
-  { label: "Lift & Other Industries", href: "/industries" },
+  { label: "About", href: "/about" },
+  {
+    label: "Services",
+    href: "#services",
+    children: [
+      { label: "Engineering Services", href: "/engineering-services" },
+      { label: "Services by Sector", href: "/sectors" },
+      { label: "Lift & Other Industries", href: "/industries" },
+    ],
+  },
   { label: "Training & Certifications", href: "/training" },
   { label: "Employment Connect", href: "/employment" },
 ];

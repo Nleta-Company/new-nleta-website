@@ -14,6 +14,11 @@ import { mainNavigation, siteConfig } from "@/lib/site";
 
 
 
+const topContactNumbers = [
+  "+919990029597", // NLETA Contact Number 1 - replace with actual number
+  "+919211693664", // NLETA Contact Number 2 - replace with actual number
+];
+
 const loginLinks = [
 
   {
@@ -69,6 +74,7 @@ export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [loginOpen, setLoginOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   const loginRef = useRef<HTMLDivElement>(null);
   const mobileLoginRef = useRef<HTMLDivElement>(null);
@@ -311,29 +317,36 @@ export default function SiteHeader() {
 
 
 
-          <Link
+          <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
 
-            href="/contact"
+            {/* NLETA contact numbers - displayed before Contact NLETA */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {topContactNumbers.map((number, index) => (
+                <a
+                  key={`${number}-${index}`}
+                  href={`tel:${number.replace(/\s/g, "")}`}
+                  className="inline-flex shrink-0 items-center gap-1 text-[10px] font-medium text-slate-200 transition hover:text-teal-200 sm:text-xs"
+                >
+                  <span aria-hidden="true">☎</span>
+                  {number}
+                </a>
+              ))}
+            </div>
 
-            className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-slate-200 transition hover:text-teal-200"
-
-          >
-
-            Contact NLETA
-
-            <span
-
-              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-
-              aria-hidden="true"
-
+            <Link
+              href="/contact"
+              className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-slate-200 transition hover:text-teal-200"
             >
+              Contact NLETA
+              <span
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </Link>
 
-              ↗
-
-            </span>
-
-          </Link>
+          </div>
 
         </div>
 
@@ -411,41 +424,82 @@ export default function SiteHeader() {
 
           >
 
-            {mainNavigation.map((item) => (
+            {mainNavigation.map((item) => {
+              const hasChildren = "children" in item && Array.isArray(item.children);
+              const active = hasChildren
+                ? item.children!.some((child) => isActiveLink(child.href))
+                : isActiveLink(item.href);
 
-              <Link
+              if (hasChildren) {
+                return (
+                  <div
+                    key={item.label}
+                    className="group relative"
+                    onMouseLeave={() => setServicesOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-haspopup="true"
+                      onClick={() => setServicesOpen((open) => !open)}
+                      onMouseEnter={() => setServicesOpen(true)}
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2.5 text-[14px] font-medium transition-all 2xl:px-3 ${
+                        active || servicesOpen
+                          ? "bg-teal-50 text-[#087f7b]"
+                          : "text-slate-700 hover:bg-slate-50 hover:text-[#102844]"
+                      }`}
+                    >
+                      {item.label}
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`h-3.5 w-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`}>
+                        <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    {servicesOpen && (
+                      <div className="absolute left-0 top-full z-50 w-64 pt-2">
+                        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-[0_18px_45px_rgba(15,35,60,0.16)]">
+                          {item.children!.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              onClick={closeMenus}
+                              className={`block rounded-lg px-3 py-3 text-sm font-medium transition ${
+                                isActiveLink(child.href)
+                                  ? "bg-teal-50 text-[#087f7b]"
+                                  : "text-slate-700 hover:bg-slate-50 hover:text-[#087f7b]"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
 
-                key={item.href}
-
-                href={item.href}
-
-                aria-current={isActiveLink(item.href) ? "page" : undefined}
-
-                className={`group relative whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[11px] font-medium transition-all duration-200 2xl:px-2 2xl:text-[12px] ${isActiveLink(item.href)
-
-                    ? "bg-teal-50 text-[#087f7b] shadow-sm"
-
-                    : "text-slate-700 hover:bg-slate-50 hover:text-[#102844]"
-
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActiveLink(item.href) ? "page" : undefined}
+                  onClick={closeMenus}
+                  className={`group relative whitespace-nowrap rounded-lg px-1.5 py-2.5 text-[14px] font-medium transition-all duration-200 2xl:px-2 ${
+                    isActiveLink(item.href)
+                      ? "bg-teal-50 text-[#087f7b] shadow-sm"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-[#102844]"
                   }`}
-
-              >
-
-                {item.label}
-
-                <span
-
-                  aria-hidden="true"
-
-                  className={`absolute inset-x-2 bottom-1 h-[2px] origin-left rounded-full bg-[#12a6a0] transition-transform duration-200 ${isActiveLink(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-
+                >
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-2 bottom-1 h-[2px] origin-left rounded-full bg-[#12a6a0] transition-transform duration-200 ${
+                      isActiveLink(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
-
-                />
-
-              </Link>
-
-            ))}
+                  />
+                </Link>
+              );
+            })}
 
           </nav>
 
@@ -551,7 +605,7 @@ export default function SiteHeader() {
 
             >
 
-              <span className="absolute inset-y-0 left-0 w-1 bg-[#12a6a0] transition-all duration-200 group-hover:w-full group-hover:opacity-10" />
+              <span className="absolute inset-y-0 left-0 w-0 bg-[#5ddc6c] transition-all duration-200 group-hover:w-full group-hover:opacity-10" />
 
               <span className="relative">Enquire Now</span>
 
@@ -639,45 +693,71 @@ export default function SiteHeader() {
 
           <div className="mx-auto flex max-w-7xl flex-col">
 
-            {mainNavigation.map((item) => (
+            {mainNavigation.map((item) => {
+              const hasChildren = "children" in item && Array.isArray(item.children);
+              const active = hasChildren
+                ? item.children!.some((child) => isActiveLink(child.href))
+                : isActiveLink(item.href);
 
-              <Link
+              if (hasChildren) {
+                return (
+                  <div key={item.label} className="border-b border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => setServicesOpen((open) => !open)}
+                      aria-expanded={servicesOpen}
+                      aria-haspopup="true"
+                      className={`flex w-full items-center justify-between rounded-lg px-3 py-3.5 text-sm font-medium transition ${
+                        active || servicesOpen
+                          ? "bg-teal-50 text-[#087f7b]"
+                          : "text-slate-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      {item.label}
+                      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}>
+                        <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                    {servicesOpen && (
+                      <div className="space-y-1 px-2 pb-2">
+                        {item.children!.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={closeMenus}
+                            className={`flex items-center rounded-lg px-4 py-3 text-sm transition ${
+                              isActiveLink(child.href)
+                                ? "bg-teal-50 font-semibold text-[#087f7b]"
+                                : "text-slate-600 hover:bg-slate-50 hover:text-[#087f7b]"
+                            }`}
+                          >
+                            <span className="mr-2 text-teal-500" aria-hidden="true">↳</span>
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
 
-                key={item.href}
-
-                href={item.href}
-
-                onClick={closeMenus}
-
-                aria-current={isActiveLink(item.href) ? "page" : undefined}
-
-                className={`group flex items-center justify-between rounded-lg border-b border-slate-100 px-3 py-3.5 text-sm font-medium transition ${isActiveLink(item.href)
-
-                    ? "border-l-2 border-l-[#12a6a0] bg-teal-50 text-[#087f7b]"
-
-                    : "text-slate-700 hover:bg-slate-50 hover:text-[#2465a7]"
-
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenus}
+                  aria-current={isActiveLink(item.href) ? "page" : undefined}
+                  className={`group flex items-center justify-between rounded-lg border-b border-slate-100 px-3 py-3.5 text-sm font-medium transition ${
+                    isActiveLink(item.href)
+                      ? "border-l-2 border-l-[#12a6a0] bg-teal-50 text-[#087f7b]"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-[#2465a7]"
                   }`}
-
-              >
-
-                {item.label}
-
-                <span
-
-                  className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#12a6a0]"
-
-                  aria-hidden="true"
-
                 >
-
-                  →
-
-                </span>
-
-              </Link>
-
-            ))}
+                  {item.label}
+                  <span className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#12a6a0]" aria-hidden="true">→</span>
+                </Link>
+              );
+            })}
 
 
 
