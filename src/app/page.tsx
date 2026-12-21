@@ -391,16 +391,16 @@ function Arrow() {
 
 }
 
-const clpOnline = 279;
-const clpOffline = 80;
-const clpHybrid = 45;
+const clpOnline = 285;
+const clpOffline = 83;
+const clpHybrid = 49;
 
-const inspectionClients = 502;
-const clpClients = 318;
-const employersWithPortal = 471;
+const inspectionClients = 511;
+const clpClients = 327;
+const employersWithPortal = 482;
 
-const vacanciesLiftIndustry = 1285;
-const vacanciesOtherIndustry = 323;
+const vacanciesLiftIndustry = 1302;
+const vacanciesOtherIndustry = 334;
 const totalVacancies = vacanciesLiftIndustry + vacanciesOtherIndustry;
 
 const totalSatisfiedClients =
@@ -901,7 +901,7 @@ export default function HomePage() {
                     </p>
 
                     <p className="mt-2 text-2xl font-bold tracking-tight text-emerald-700 sm:text-3xl">
-                      <StatsCounter value={926} />
+                      <StatsCounter value={973} />
                     </p>
 
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
@@ -918,7 +918,7 @@ export default function HomePage() {
                     </p>
 
                     <p className="mt-2 text-2xl font-bold tracking-tight text-blue-700 sm:text-3xl">
-                      <StatsCounter value={87} />
+                      <StatsCounter value={96} />
                     </p>
 
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
@@ -937,7 +937,7 @@ export default function HomePage() {
                     </p>
 
                     <p className="mt-2 text-2xl font-bold tracking-tight text-cyan-700 sm:text-3xl">
-                      <StatsCounter value={644} showPlus={false} />
+                      <StatsCounter value={687} showPlus={false} />
                     </p>
 
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
