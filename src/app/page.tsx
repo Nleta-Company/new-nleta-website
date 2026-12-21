@@ -966,7 +966,7 @@ export default function HomePage() {
                       Batches Completed
                     </p>
                     <p className="mt-2 text-2xl font-bold tracking-tight text-teal-700 sm:text-3xl">
-                      <StatsCounter value={5} showPlus={false} />
+                      <StatsCounter value={6} showPlus={false} />
                     </p>
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
                       Training batches completed
@@ -979,7 +979,7 @@ export default function HomePage() {
                       Placed in Elevator Companies
                     </p>
                     <p className="mt-2 text-2xl font-bold tracking-tight text-indigo-700 sm:text-3xl">
-                      <StatsCounter value={240} />
+                      <StatsCounter value={246} />
                     </p>
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
                       Students placed in elevator companies
@@ -992,7 +992,7 @@ export default function HomePage() {
                       Placed in Other Companies
                     </p>
                     <p className="mt-2 text-2xl font-bold tracking-tight text-cyan-700 sm:text-3xl">
-                      <StatsCounter value={150} />
+                      <StatsCounter value={154} />
                     </p>
                     <p className="mt-1 text-[10px] leading-4 text-slate-500 sm:text-xs">
                       Students placed in other industries
